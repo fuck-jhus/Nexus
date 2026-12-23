@@ -762,7 +762,7 @@ export default function App() {
                           }}
                           title="Snippets"
                         >
-                          <Code2 size={15} /> Snippets
+                          <Code2 size={15} /> <span className="tool-label">Snippets</span>
                         </button>
                         {snipMenu && (
                           <div
@@ -816,7 +816,7 @@ export default function App() {
                         onClick={() => addTab(currentHost, "sftp")}
                         title="Abrir archivos (SFTP)"
                       >
-                        <FolderOpen size={15} /> SFTP
+                        <FolderOpen size={15} /> <span className="tool-label">SFTP</span>
                       </button>
                     </>
                   )}
@@ -827,7 +827,7 @@ export default function App() {
                         onClick={() => open(currentHost)}
                         title="Abrir terminal"
                       >
-                        <TerminalSquare size={15} /> Terminal
+                        <TerminalSquare size={15} /> <span className="tool-label">Terminal</span>
                       </button>
                     )}
                   {current.kind === "ssh" ? (
@@ -899,7 +899,7 @@ export default function App() {
                   onClick={() => consoles.current.get(current.key)?.paste()}
                   title="Pegar (Ctrl+V)"
                 >
-                  <ClipboardPaste size={15} /> Pegar
+                  <ClipboardPaste size={15} /> <span className="tool-label">Pegar</span>
                 </button>
                 <div className="menu-anchor">
                   <button
@@ -910,7 +910,7 @@ export default function App() {
                     }}
                     title="Teclas especiales"
                   >
-                    <Keyboard size={15} /> Teclas
+                    <Keyboard size={15} /> <span className="tool-label">Teclas</span>
                   </button>
                   {keys && (
                     <div

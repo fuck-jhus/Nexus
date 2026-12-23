@@ -1384,3 +1384,18 @@ body.resizing .xterm { pointer-events: none; }
 :root[data-theme^="jx-desk"] .logo { border-radius: 7px; }
 :root[data-theme^="jx-desk"] .dropdown button:hover, :root[data-theme^="jx-desk"] .context button:hover { color: var(--on-accent); }
 :root[data-theme="jx-desk-dark"] input[type="checkbox"], :root[data-theme="jx-desk-dark"] input[type="range"] { accent-color: #6b737d; }
+
+/* Tab bar on narrow windows: the tab shrinks its name (never its badge) and the
+   toolbar drops its text labels, so the active tab is never cut off. */
+.tabs { container-type: inline-size; container-name: tabbar; }
+.tab-list .tab { flex: 0 1 auto; min-width: 96px; }
+.tab-list .tab .tab-name { min-width: 0; flex: 0 1 auto; }
+.tab-list .tab .avatar, .tab-list .tab .tab-kind, .tab-list .tab .close { flex: none; }
+.toolbar { flex: none; }
+@container tabbar (max-width: 900px) {
+  .toolbar .tool-label { display: none; }
+  .toolbar .tool { padding-left: 8px; padding-right: 8px; }
+}
+@container tabbar (max-width: 700px) {
+  .tab-list .tab .tab-kind { font-size: 0; gap: 0; padding: 0 4px; }
+}
